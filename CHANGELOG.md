@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.4.4 — 2026-03-16
+
+### Added
+
+- **`/ship` now uses your repo's PR template.** If your repo has a `.github/PULL_REQUEST_TEMPLATE.md` (or any of the other standard locations), `/ship` reads it and uses it as the base structure for the PR body — filling in your sections, preserving your checkboxes and required fields, and appending ship-specific sections (eval results, Greptile review, etc.) only where the template doesn't already cover them. No template? Falls back to the existing default format.
+- **New `{{REPO_TEMPLATE_DETECT}}` placeholder for skill authors.** Drop it into any `.tmpl` file and get automatic detection of PR templates, issue templates, and bug report templates in the target repo. Checks all standard GitHub template locations. Any skill that creates PRs or issues can reuse this.
+
+### Changed
+
+- Removed hardcoded "Generated with Claude Code" signature from PR bodies — that's up to each repo's own PR template or CLAUDE.md to decide.
+
 ## 0.4.3 — 2026-03-16
 
 - **New `/document-release` skill.** Run it after `/ship` but before merging — it reads every doc file in your project, cross-references the diff, and updates README, ARCHITECTURE, CONTRIBUTING, CHANGELOG, and TODOS to match what you actually shipped. Risky changes get surfaced as questions; everything else is automatic.
